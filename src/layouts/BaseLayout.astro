@@ -2,9 +2,62 @@
 import "../styles/global.css";
 
 const {
-  title = "Aidil Pramadita Putra — Creative Developer",
-  description = "Aidil Pramadita Putra — Digital Product Engineer. Portfolio creative developer: frontend engineering, UI/UX design, motion, dan branding.",
+  title = "Aidil Pramadita Putra — Creative Developer & Web Developer | Riau, Indonesia",
+  description = "Portfolio Aidil Pramadita Putra, Creative Developer dan mahasiswa Teknik Informatika UIN SUSKA Riau di Pekanbaru. Jasa web development, UI/UX design, video editing, dan branding.",
 } = Astro.props;
+
+const siteUrl = Astro.site ?? new URL("https://portofolio-phi-swart-48.vercel.app");
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const ogImage = new URL("/aidil.jpg", siteUrl).href;
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Aidil Pramadita Putra",
+  alternateName: "aidilprmdta",
+  jobTitle: "Creative Developer",
+  description:
+    "Creative Developer dan mahasiswa Teknik Informatika UIN SUSKA Riau. Frontend development, UI/UX design, motion, video editing, dan branding.",
+  url: siteUrl.href,
+  image: ogImage,
+  email: "pramadytaa@gmail.com",
+  address: {
+    "@type": "PostalAddress",
+    addressRegion: "Riau",
+    addressCountry: "ID",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "UIN SUSKA Riau",
+  },
+  knowsAbout: [
+    "Web Development",
+    "Frontend Development",
+    "UI/UX Design",
+    "JavaScript",
+    "React",
+    "Astro",
+    "Tailwind CSS",
+    "Video Editing",
+    "Graphic Design",
+    "Branding",
+  ],
+  sameAs: [
+    "https://github.com/aidilprmdta",
+    "https://www.linkedin.com/in/aidilprmdta",
+    "https://instagram.com/aidilprmdta",
+    "https://www.youtube.com/c/AidilTipi",
+  ],
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Aidil Pramadita Putra — Portfolio",
+  url: siteUrl.href,
+  inLanguage: "id",
+  author: { "@type": "Person", name: "Aidil Pramadita Putra" },
+};
 ---
 
 <!doctype html>
@@ -13,13 +66,22 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="author" content="Aidil Pramadita Putra" />
     <meta name="theme-color" content="#F5F3EA" />
-    <meta property="og:title" content="Aidil Pramadita Putra — Creative Developer" />
-    <meta
-      property="og:description"
-      content="Piksel, kode, dan sedikit kekacauan. Portfolio Digital Product Engineer."
-    />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Foto Aidil Pramadita Putra" />
+    <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
     <link
       rel="icon"
       href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%232B2FF0%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22%23F5F3EA%22 font-family=%22sans-serif%22 font-weight=%22bold%22>A</text></svg>"
@@ -56,6 +118,10 @@ const {
         }
         #main-content {
           opacity: 1 !important;
+        }
+        .reveal {
+          opacity: 1 !important;
+          transform: none !important;
         }
       </style></noscript
     >
