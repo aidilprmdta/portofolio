@@ -36,7 +36,7 @@ const filters = [
   <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="portfolio-grid">
     {
       projects.map((project) => (
-        <div class:list={[project.initiallyHidden && "hidden"]}>
+        <div>
           <ProjectCard project={project} />
         </div>
       ))

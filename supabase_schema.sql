@@ -28,7 +28,11 @@ CREATE POLICY "Allow public insert access"
     ON public.comments
     FOR INSERT
     TO public
-    WITH CHECK (true);
+    WITH CHECK (
+        char_length(name) <= 80
+        AND char_length(role) <= 80
+        AND char_length(text) <= 500
+    );
 
 -- 5. Masukkan data awal (optional seed comments)
 INSERT INTO public.comments (name, role, text) VALUES

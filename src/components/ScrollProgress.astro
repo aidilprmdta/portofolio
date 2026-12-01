@@ -14,6 +14,6 @@
     const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
     progressBar.style.width = pct + "%";
   }
-  window.addEventListener("scroll", updateProgress);
+  window.addEventListener("scroll", updateProgress, { passive: true });
   updateProgress();
 </script>

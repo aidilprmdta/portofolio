@@ -1,0 +1,38 @@
+AIDIL PRAMADITA PUTRA
+Creative Developer - Informatics Engineering Student (UIN SUSKA Riau)
+
+KONTAK
+Email     : pramadytaa@gmail.com
+GitHub    : https://github.com/aidilprmdta
+LinkedIn  : https://www.linkedin.com/in/aidilprmdta
+Instagram : https://instagram.com/aidilprmdta
+YouTube   : https://www.youtube.com/c/AidilTipi
+
+RINGKASAN
+Creative developer yang menggabungkan frontend engineering, UI/UX design,
+motion, dan branding untuk membangun produk digital yang fungsional
+dan menyenangkan digunakan.
+
+PENGALAMAN
+2025 - Sekarang   Deputy Head of the Information and Communication Department
+                  HIMATIF UIN SUSKA
+2025 - Sekarang   Vice Head - Riau DevOps (RDO)
+2025 - Sekarang   Humas Fakultas Sains dan Teknologi - UIN SUSKA RIAU
+2025 - Sekarang   Freelance Video Editor & Graphic Designer
+2025              Coordinator HID - HIMATIF UIN SUSKA
+2021 - 2022       Members Of Jurnalism
+2019 - 2020       Freelance Illustrator
+
+KEAHLIAN
+Frontend Development, UI/UX Design, Motion & Animasi, Branding
+React, Astro, Next.js, JavaScript, Tailwind CSS, Node.js, Figma
+
+SERTIFIKASI
+- Introduction to Data Science and Microsoft Fabric - Microsoft Elevate 2026
+- Belajar Dasar Pemrograman Web - Dicoding Indonesia 2026
+- Mengembangkan Aplikasi AI Generatif di Azure - Microsoft Elevate 2026
+- Introduction to Financial Literacy - Dicoding Indonesia 2026
+- Cloud Camp Pekanbaru 2026 - Hackathon Web Innovation - IDCloudHost 2026
+- Belajar Back-End Pemula dengan JavaScript - Dicoding Indonesia 2026
+- Stage 1 - Code Kickstart: Python Programming - Dibimbing 2025
+- Belajar Dasar AI - Dicoding Indonesia 2026

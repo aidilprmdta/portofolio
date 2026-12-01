@@ -66,7 +66,13 @@
       {
         label: "Unduh CV",
         hint: "Aksi",
-        action: () => window.showToast?.("Menyiapkan unduhan CV...", "💾"),
+        action: () => {
+          const a = document.createElement("a");
+          a.href = "/cv-aidil-pramadita-putra.txt";
+          a.download = "";
+          a.click();
+          window.showToast?.("Menyiapkan unduhan CV...", "💾");
+        },
       },
       { label: "Buka GitHub", hint: "Link", action: () => window.open("https://github.com/aidilprmdta", "_blank") },
       {

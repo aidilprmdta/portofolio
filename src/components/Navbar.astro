@@ -54,6 +54,13 @@
         aria-label="Ganti tema gelap/terang"
         aria-pressed="false"
       ><span class="knob"></span></button>
+      <button
+        id="menuBtn"
+        class="cursor-hover hard-sm sm:hidden px-3 py-2 bg-[var(--card)] mono text-xs font-bold"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobileNav"
+      >☰</button>
       <a
         href="#contact"
         class="hard-sm hard-btn cursor-hover px-4 py-2 bg-[var(--coral)] text-[var(--paper)] mono text-xs font-bold"
@@ -61,7 +68,33 @@
       >
     </div>
   </div>
+  <nav
+    id="mobileNav"
+    class="hidden sm:hidden border-t-[3px] border-[var(--ink)] px-6 py-4 flex flex-col gap-4 mono text-xs font-bold tracking-wide bg-[var(--paper)]"
+  >
+    <a href="#about" class="cursor-hover hover:text-[var(--blue)] transition-colors">TENTANG</a>
+    <a href="#pengalaman" class="cursor-hover hover:text-[var(--blue)] transition-colors">KARIR</a>
+    <a href="#portfolio" class="cursor-hover hover:text-[var(--blue)] transition-colors">KARYA</a>
+    <a href="#contact" class="cursor-hover hover:text-[var(--blue)] transition-colors">KONTAK</a>
+  </nav>
 </header>
+
+<script>
+  const menuBtn = document.getElementById("menuBtn")!;
+  const mobileNav = document.getElementById("mobileNav")!;
+  menuBtn.addEventListener("click", () => {
+    const open = mobileNav.classList.toggle("hidden") === false;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.textContent = open ? "✕" : "☰";
+  });
+  mobileNav.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => {
+      mobileNav.classList.add("hidden");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    })
+  );
+</script>
 
 <script>
   // Active nav on scroll

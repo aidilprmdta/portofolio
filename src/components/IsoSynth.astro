@@ -1,0 +1,116 @@
+---
+// Ilustrasi isometrik 2: drum machine, pad menyala berurutan, meter bergerak.
+const parts = [
+  { color: "--ink", faces: ["10,6 100,51 90,56 0,11", "100,51 90,56 90,60 100,55", "0,11 90,56 90,60 0,15"] },
+  { color: "--ink", faces: ["-50,36 40,81 30,86 -60,41", "40,81 30,86 30,90 40,85", "-60,41 30,86 30,90 -60,45"] },
+  { color: "--card", faces: ["10,-14 120,41 30,86 -80,31", "120,41 30,86 30,96 120,51", "-80,31 30,86 30,96 -80,41"] },
+  { color: "--paper", faces: ["-10,44 36,67 24,73 -22,50", "36,67 24,73 24,77 36,71", "-22,50 24,73 24,77 -22,54"] },
+  { color: "--coral", faces: ["-54,23 -46,27 -54,31 -62,27", "-46,27 -54,31 -54,36 -46,32", "-62,27 -54,31 -54,36 -62,32"] },
+  { color: "--pink", faces: ["-42,29 -34,33 -42,37 -50,33", "-34,33 -42,37 -42,42 -34,38", "-50,33 -42,37 -42,42 -50,38"] },
+  { color: "--blue", faces: ["-30,35 -22,39 -30,43 -38,39", "-22,39 -30,43 -30,48 -22,44", "-38,39 -30,43 -30,48 -38,44"] },
+];
+
+const pads = [
+  "10,-4 19,0.5 10,5 1,0.5",
+  "28,5 37,9.5 28,14 19,9.5",
+  "46,14 55,18.5 46,23 37,18.5",
+  "64,23 73,27.5 64,32 55,27.5",
+  "-8,5 1,9.5 -8,14 -17,9.5",
+  "10,14 19,18.5 10,23 1,18.5",
+  "28,23 37,27.5 28,32 19,27.5",
+  "46,32 55,36.5 46,41 37,36.5",
+  "-26,14 -17,18.5 -26,23 -35,18.5",
+  "-8,23 1,27.5 -8,32 -17,27.5",
+  "10,32 19,36.5 10,41 1,36.5",
+  "28,41 37,45.5 28,50 19,45.5",
+  "-44,23 -35,27.5 -44,32 -53,27.5",
+  "-26,32 -17,36.5 -26,41 -35,36.5",
+  "-8,41 1,45.5 -8,50 -17,45.5",
+  "10,50 19,54.5 10,59 1,54.5",
+];
+
+const meters = [
+  { p: "-16,56 -16,52.5", d: "0s" },
+  { p: "-8,60 -8,56.5", d: "0.16s" },
+  { p: "0,64 0,60.5", d: "0.32s" },
+  { p: "8,68 8,64.5", d: "0.48s" },
+  { p: "16,72 16,68.5", d: "0.64s" },
+];
+---
+
+<svg
+  viewBox="-90 -24 220 130"
+  xmlns="http://www.w3.org/2000/svg"
+  class="iso-synth w-full h-auto block"
+  role="img"
+  aria-label="Ilustrasi isometrik drum machine dengan 16 pad dan layar meter"
+>
+  {
+    parts.map((part) => (
+      <g style={`--iso-color: var(${part.color})`}>
+        <polygon class="iso-t" points={part.faces[0]} />
+        <polygon class="iso-l" points={part.faces[1]} />
+        <polygon class="iso-r" points={part.faces[2]} />
+      </g>
+    ))
+  }
+  {
+    pads.map((p, i) => (
+      <polygon
+        class="pad"
+        style={`animation-delay: ${(((i % 4) + Math.floor(i / 4)) % 5) * 0.28}s`}
+        points={p}
+      />
+    ))
+  }
+  {meters.map((m) => <polyline class="meter" style={`animation-delay: ${m.d}`} points={m.p} />)}
+</svg>
+
+<style>
+  .iso-synth polygon,
+  .iso-synth polyline {
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .iso-t {
+    fill: var(--iso-color);
+  }
+  .iso-l {
+    fill: color-mix(in srgb, var(--iso-color) 80%, var(--ink));
+  }
+  .iso-r {
+    fill: color-mix(in srgb, var(--iso-color) 62%, var(--ink));
+  }
+  .pad {
+    fill: var(--blue);
+    stroke-width: 1.5;
+    animation: pad-hit 1.4s ease-in-out infinite;
+  }
+  @keyframes pad-hit {
+    0%,
+    70%,
+    100% {
+      fill: var(--blue);
+    }
+    10%,
+    24% {
+      fill: var(--lime);
+    }
+  }
+  .meter {
+    stroke: var(--lime);
+    stroke-width: 3;
+    stroke-linecap: round;
+    animation: meter-jump 1.4s steps(2, jump-none) infinite;
+  }
+  @keyframes meter-jump {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.25;
+    }
+  }
+</style>

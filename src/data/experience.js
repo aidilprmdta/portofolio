@@ -1,19 +1,9 @@
 // src/data/experience.js
-import {
-  SiReact,
-  SiAstro,
-  SiNextdotjs,
-  SiJavascript,
-  SiTailwindcss,
-  SiNodedotjs,
-  SiFigma
-} from "react-icons/si";
-
 export const experience = [
   {
     period: "2025 - SEKARANG",
     title: "DEPUTY HEAD OF THE INFORMATION AND COMMUNICATION DEPARTMENT",
-    desc: "HIMATIF UIN SUSKA — ",
+    desc: "HIMATIF UIN SUSKA",
     color: "text-[var(--coral)]",
   },
   {
@@ -69,11 +59,11 @@ export const stats = [
 ];
 
 export const techStack = [
-  { icon: SiReact, label: "React" },
-  { icon: SiAstro, label: "Astro" },
-  { icon: SiNextdotjs, label: "Next.js" },
-  { icon: SiJavascript, label: "JavaScript" },
-  { icon: SiTailwindcss, label: "Tailwind CSS" },
-  { icon: SiNodedotjs, label: "Node.js" },
-  { icon: SiFigma, label: "Figma" },
+  { icon: "simple-icons:react", label: "React" },
+  { icon: "simple-icons:astro", label: "Astro" },
+  { icon: "simple-icons:nextdotjs", label: "Next.js" },
+  { icon: "simple-icons:javascript", label: "JavaScript" },
+  { icon: "simple-icons:tailwindcss", label: "Tailwind CSS" },
+  { icon: "simple-icons:nodedotjs", label: "Node.js" },
+  { icon: "simple-icons:figma", label: "Figma" },
 ];

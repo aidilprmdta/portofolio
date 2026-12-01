@@ -15,10 +15,10 @@ export const projects = [
     tagColor: "lime",
   },
   {
-    title: 'Web Profile Prodi Teknik Informatika UIN SUSKA Riau"',
+    title: "Web Profile Prodi Teknik Informatika UIN SUSKA Riau",
     shortDesc:
-      "Panduan gaya, pustaka komponen Figma, dan antarmuka komprehensif produk FinTech.",
-    desc: "Design system komprehensif untuk produk FinTech: token warna & tipografi, 60+ komponen Figma siap pakai, dan dokumentasi penggunaan agar tim desain dan engineering tetap selaras. Dipakai lintas 4 tim produk internal.",
+      "Website profil program studi dengan struktur konten dinamis dan navigasi responsif.",
+    desc: "Website profil Program Studi Teknik Informatika UIN SUSKA Riau: halaman profil, kurikulum, dan informasi akademik dengan navigasi responsif, aksesibilitas dasar, dan struktur konten yang mudah diperbarui oleh pengelola prodi.",
     img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1000",
     thumb:
       "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=600",
@@ -43,7 +43,6 @@ export const projects = [
     repo: "#",
     rotate: "-rotate-[0.4deg]",
     tagColor: "blue",
-    initiallyHidden: true,
   },
   {
     title: "DASHBOARD ANALITIK REALTIME",
@@ -59,7 +58,6 @@ export const projects = [
     repo: "#",
     rotate: "rotate-[0.3deg]",
     tagColor: "lime",
-    initiallyHidden: true,
   },
 ];
 

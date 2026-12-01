@@ -1,0 +1,206 @@
+---
+// Ilustrasi isometrik bergaya Anatomy: figure framework-free, satu file, palette portfolio.
+const parts = [
+  {
+    color: "--card",
+    faces: [
+      "10,-8 190,82 70,142 -110,52",
+      "190,82 70,142 70,150 190,90",
+      "-110,52 70,142 70,150 -110,60",
+    ],
+  },
+  {
+    color: "--blue",
+    faces: [
+      "35,-47.5 130,0 122,4 27,-43.5",
+      "130,0 122,4 122,66 130,62",
+      "27,-43.5 122,4 122,66 27,18.5",
+    ],
+  },
+  {
+    color: "--coral",
+    faces: [
+      "-53,31.5 -37,39.5 -53,47.5 -69,39.5",
+      "-37,39.5 -53,47.5 -53,61.5 -37,53.5",
+      "-69,39.5 -53,47.5 -53,61.5 -69,53.5",
+    ],
+  },
+  {
+    color: "--coral",
+    faces: [
+      "-40,43 -35,45.5 -43,49.5 -48,47",
+      "-35,45.5 -43,49.5 -43,59.5 -35,55.5",
+      "-48,47 -43,49.5 -43,59.5 -48,57",
+    ],
+  },
+  {
+    color: "--card",
+    faces: [
+      "-15,46.5 65,86.5 39,99.5 -41,59.5",
+      "65,86.5 39,99.5 39,102.5 65,89.5",
+      "-41,59.5 39,99.5 39,102.5 -41,62.5",
+    ],
+  },
+  {
+    color: "--pink",
+    faces: [
+      "93,91.5 119,104.5 83,122.5 57,109.5",
+      "119,104.5 83,122.5 83,126.5 119,108.5",
+      "57,109.5 83,122.5 83,126.5 57,113.5",
+    ],
+  },
+  {
+    color: "--lime",
+    faces: [
+      "89,87.5 115,100.5 79,118.5 53,105.5",
+      "115,100.5 79,118.5 79,122.5 115,104.5",
+      "53,105.5 79,118.5 79,122.5 53,109.5",
+    ],
+  },
+  {
+    color: "--blue",
+    faces: [
+      "85,83.5 111,96.5 75,114.5 49,101.5",
+      "111,96.5 75,114.5 75,118.5 111,100.5",
+      "49,101.5 75,114.5 75,118.5 49,105.5",
+    ],
+  },
+];
+
+const codeLines = [
+  { c: "--lime", p: "40,-27 62,-16" },
+  { c: "--paper", p: "66,-14 88,-3" },
+  { c: "--blue", p: "40,-21 56,-13" },
+  { c: "--lime", p: "60,-11 96,7" },
+  { c: "--coral", p: "44,-13 80,5" },
+  { c: "--paper", p: "40,-9 52,-3" },
+  { c: "--lime", p: "56,-1 84,13" },
+  { c: "--blue", p: "88,15 102,22" },
+  { c: "--pink", p: "44,-1 72,13" },
+  { c: "--lime", p: "40,3 62,14" },
+  { c: "--paper", p: "66,16 92,29" },
+  { c: "--blue", p: "40,9 50,14" },
+];
+---
+
+<svg
+  viewBox="-120 -57.5 320 217.5"
+  xmlns="http://www.w3.org/2000/svg"
+  class="iso-desk w-full h-auto block"
+  role="img"
+  aria-label="Ilustrasi isometrik meja kerja: monitor retro, keyboard, mug, dan tumpukan buku"
+>
+  {
+    parts.map((part) => (
+      <g style={`--iso-color: var(${part.color})`}>
+        <polygon class="iso-t" points={part.faces[0]} />
+        <polygon class="iso-l" points={part.faces[1]} />
+        <polygon class="iso-r" points={part.faces[2]} />
+      </g>
+    ))
+  }
+  <polygon class="screen" points="32,-37 120,7 120,59 32,15" />
+  {
+    codeLines.map((l, i) => (
+      <polyline
+        class="code"
+        pathLength="1"
+        style={`stroke: var(${l.c}); animation-delay: ${i * 0.18}s`}
+        points={l.p}
+      />
+    ))
+  }
+  <polygon
+    style="fill: var(--lime); stroke: var(--ink); stroke-width: 1.5"
+    points="96,-5 114,4 114,14 96,5"
+  />
+  <polygon class="cursor" points="40,13 48,17 48,23 40,19" />
+  <polyline class="key" style="opacity: .35" points="-18,53 50,87" />
+  <polyline class="key" style="opacity: .35" points="-24,56 44,90" />
+  <polyline class="key" style="opacity: .35" points="-30,59 38,93" />
+  <polyline class="steam" points="-53,38 q -5,-7 0,-13 q 5,-6 -1,-12" />
+  <polyline class="steam" style="animation-delay: 1.6s" points="-45,40 q 5,-6 0,-12 q -5,-6 1,-11" />
+  <polyline class="cable" points="46,15 16,12 -22,21" />
+</svg>
+
+<style>
+  .iso-desk polygon,
+  .iso-desk polyline {
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .iso-t {
+    fill: var(--iso-color);
+  }
+  .iso-l {
+    fill: color-mix(in srgb, var(--iso-color) 80%, var(--ink));
+  }
+  .iso-r {
+    fill: color-mix(in srgb, var(--iso-color) 62%, var(--ink));
+  }
+  .screen {
+    fill: var(--ink);
+  }
+  .code,
+  .key,
+  .steam,
+  .cable {
+    fill: none;
+    stroke-linecap: round;
+  }
+  .code {
+    stroke-width: 3;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: iso-type 9s linear infinite;
+  }
+  @keyframes iso-type {
+    0%,
+    4% {
+      stroke-dashoffset: 1;
+    }
+    20%,
+    92% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: 1;
+    }
+  }
+  .key {
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+  .steam {
+    stroke: color-mix(in srgb, var(--ink) 45%, transparent);
+    stroke-width: 2.5;
+    animation: iso-steam 3.2s ease-in-out infinite;
+  }
+  @keyframes iso-steam {
+    0% {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    45% {
+      opacity: 0.8;
+      transform: translateY(-2px);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-9px);
+    }
+  }
+  .cable {
+    stroke-width: 2;
+  }
+  .cursor {
+    fill: var(--lime);
+    animation: iso-blink 1s steps(2, start) infinite;
+  }
+  @keyframes iso-blink {
+    to {
+      opacity: 0;
+    }
+  }
+</style>

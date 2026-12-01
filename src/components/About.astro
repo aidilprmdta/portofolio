@@ -1,6 +1,7 @@
 ---
 import { techStack } from "../data/experience.js";
 import { playlist } from "../data/music.js";
+import { Icon } from "astro-icon/components";
 ---
 
 <section id="about" class="py-20 px-6 max-w-6xl mx-auto reveal">
@@ -31,7 +32,8 @@ import { playlist } from "../data/music.js";
       </div>
       <div class="flex flex-wrap gap-3 mt-8">
         <a
-          href="#"
+          href="/cv-aidil-pramadita-putra.txt"
+          download
           class="cursor-hover hard-sm hard-btn px-5 py-2.5 bg-[var(--ink)] text-[var(--paper)] mono text-xs font-bold"
           >💾 UNDUH CV</a
         >
@@ -156,7 +158,7 @@ import { playlist } from "../data/music.js";
         {
           techStack.map((tech) => (
             <div class="hard-sm p-2.5 bg-[var(--paper)] text-center">
-              <span class="text-xl block">{tech.icon}</span>
+              <Icon name={tech.icon} class="text-xl block mx-auto" aria-hidden="true" />
               <span class="text-[9px] font-bold">{tech.label}</span>
             </div>
           ))
@@ -268,21 +270,51 @@ import { playlist } from "../data/music.js";
       });
     }
 
+    // Preview 30 detik resmi via iTunes Search API (gratis, tanpa key).
+    // Fallback: audio placeholder dari data, lalu synth.
+    const previewCache = new Map();
+
+    async function resolveSrc(track) {
+      if (previewCache.has(track.id)) {
+        return previewCache.get(track.id) || track.src;
+      }
+      try {
+        const artist = track.artist.split("—")[0].trim();
+        const term = encodeURIComponent(`${track.title} ${artist}`);
+        const res = await fetch(
+          `https://itunes.apple.com/search?term=${term}&entity=song&limit=1`
+        );
+        const json = await res.json();
+        const url = json.results?.[0]?.previewUrl || null;
+        previewCache.set(track.id, url);
+        return url || track.src;
+      } catch (e) {
+        console.warn("[MusicPlayer] iTunes preview lookup failed:", e);
+        previewCache.set(track.id, null);
+        return track.src;
+      }
+    }
+
+    async function playCurrent() {
+      try {
+        audio.src = await resolveSrc(playlist[currentTrackIndex]);
+        await audio.play();
+        setPlayingState(true);
+      } catch (e) {
+        console.warn("[MusicPlayer] Playback failed, falling back to synth:", e);
+        startSynthLoop();
+        setPlayingState(true);
+        window.showToast?.("Memutar Synth 🎶", "🎶");
+      }
+    }
+
     async function togglePlay() {
       if (isPlaying) {
         audio.pause();
         stopSynthLoop();
         setPlayingState(false);
       } else {
-        try {
-          await audio.play();
-          setPlayingState(true);
-        } catch (e) {
-          console.warn("[MusicPlayer] External audio playback failed, falling back to Pop Punk synth:", e);
-          startSynthLoop();
-          setPlayingState(true);
-          window.showToast?.("Memutar Pop Punk Synth 🎸", "🎸");
-        }
+        await playCurrent();
       }
     }
 
@@ -290,16 +322,12 @@ import { playlist } from "../data/music.js";
 
     prevBtn.addEventListener("click", () => {
       loadTrack(currentTrackIndex - 1);
-      if (isPlaying) {
-        audio.play().catch(() => startSynthLoop());
-      }
+      if (isPlaying) playCurrent();
     });
 
     nextBtn.addEventListener("click", () => {
       loadTrack(currentTrackIndex + 1);
-      if (isPlaying) {
-        audio.play().catch(() => startSynthLoop());
-      }
+      if (isPlaying) playCurrent();
     });
 
     volumeBtn.addEventListener("click", () => {
@@ -320,7 +348,7 @@ import { playlist } from "../data/music.js";
 
     audio.addEventListener("ended", () => {
       loadTrack(currentTrackIndex + 1);
-      audio.play().catch(() => startSynthLoop());
+      playCurrent();
     });
 
     progressBar.addEventListener("input", (e) => {
