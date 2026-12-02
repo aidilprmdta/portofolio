@@ -59,11 +59,22 @@ export const stats = [
 ];
 
 export const techStack = [
+  { icon: "simple-icons:html5", label: "HTML" },
+  { icon: "simple-icons:css", label: "CSS" },
   { icon: "simple-icons:react", label: "React" },
+  { icon: "simple-icons:react", label: "React Native" },
+  { icon: "simple-icons:expo", label: "Expo" },
   { icon: "simple-icons:astro", label: "Astro" },
   { icon: "simple-icons:nextdotjs", label: "Next.js" },
+  { icon: "simple-icons:hono", label: "Hono" },
   { icon: "simple-icons:javascript", label: "JavaScript" },
   { icon: "simple-icons:tailwindcss", label: "Tailwind CSS" },
   { icon: "simple-icons:nodedotjs", label: "Node.js" },
+  { icon: "simple-icons:prisma", label: "Prisma" },
+  { icon: "simple-icons:postgresql", label: "PostgreSQL" },
+  { icon: "simple-icons:directus", label: "Directus" },
   { icon: "simple-icons:figma", label: "Figma" },
+  { icon: "simple-icons:openjdk", label: "Java" },
+  { icon: "simple-icons:flutter", label: "Flutter" },
+  { icon: "simple-icons:kotlin", label: "Kotlin" },
 ];

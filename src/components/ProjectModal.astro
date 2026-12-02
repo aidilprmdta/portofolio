@@ -25,6 +25,7 @@
           id="modalLive"
           href="#"
           target="_blank"
+          rel="noopener noreferrer"
           class="cursor-hover hard-sm hard-btn px-5 py-2.5 bg-[var(--blue)] text-white mono text-xs font-bold"
           >LIHAT LIVE →</a
         >
@@ -32,6 +33,7 @@
           id="modalRepo"
           href="#"
           target="_blank"
+          rel="noopener noreferrer"
           class="cursor-hover hard-sm hard-btn px-5 py-2.5 bg-[var(--card)] mono text-xs font-bold"
           >REPO KODE</a
         >
@@ -58,6 +60,11 @@
           el.dataset.live || "#";
         (document.getElementById("modalRepo") as HTMLAnchorElement).href =
           el.dataset.repo || "#";
+        // Sembunyikan tombol bila link belum diisi (placeholder "#")
+        const liveBtn = document.getElementById("modalLive") as HTMLAnchorElement;
+        const repoBtn = document.getElementById("modalRepo") as HTMLAnchorElement;
+        liveBtn.classList.toggle("hidden", !el.dataset.live || el.dataset.live === "#");
+        repoBtn.classList.toggle("hidden", !el.dataset.repo || el.dataset.repo === "#");
         const tagsWrap = document.getElementById("modalTags")!;
         tagsWrap.innerHTML = "";
         (el.dataset.tags || "").split(",").forEach((tag) => {

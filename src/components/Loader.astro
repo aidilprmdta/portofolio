@@ -14,11 +14,15 @@
 
 <script>
   window.addEventListener("DOMContentLoaded", () => {
-    setTimeout(() => {
-      document
-        .getElementById("loader")
-        ?.classList.add("opacity-0", "pointer-events-none");
-      document.getElementById("main-content")?.classList.remove("opacity-0");
-    }, 1400);
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(
+      () => {
+        document
+          .getElementById("loader")
+          ?.classList.add("opacity-0", "pointer-events-none");
+        document.getElementById("main-content")?.classList.remove("opacity-0");
+      },
+      reduceMotion ? 0 : 600
+    );
   });
 </script>

@@ -72,6 +72,7 @@ import { initialComments } from "../data/comments.js";
             id="commenterName"
             placeholder="Nama Anda"
             aria-label="Nama Anda"
+            maxlength="80"
             class="hard-sm px-4 py-2.5 bg-[var(--paper)] text-xs"
             required
           />
@@ -80,6 +81,7 @@ import { initialComments } from "../data/comments.js";
             id="commenterRole"
             placeholder="Jabatan/Instansi"
             aria-label="Jabatan atau Instansi"
+            maxlength="80"
             class="hard-sm px-4 py-2.5 bg-[var(--paper)] text-xs"
             required
           />
@@ -89,6 +91,7 @@ import { initialComments } from "../data/comments.js";
           rows="3"
           placeholder="Tinggalkan pesan di sini..."
           aria-label="Pesan"
+          maxlength="500"
           class="hard-sm w-full px-4 py-2.5 bg-[var(--paper)] text-xs resize-none"
           required></textarea>
         <button
