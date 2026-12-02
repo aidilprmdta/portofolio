@@ -7,10 +7,16 @@ export const experience = [
     color: "text-[var(--coral)]",
   },
   {
-    period: "2025 - SEKARANG",
+    period: "2025 - 2026",
     title: "VICE HEAD — Riau DevOps",
     desc: "Berkontribusi dalam pengembangan ekosistem software development, web development, dan DevOps melalui RDO.",
     color: "text-[var(--pink)]",
+  },
+  {
+    period: "2026 - SEKARANG",
+    title: "HEAD — Riau DevOps",
+    desc: "Memimpin Riau DevOps dalam pengembangan ekosistem software development, web development, dan DevOps.",
+    color: "text-[var(--coral)]",
   },
   {
     period: "2025 - SEKARANG",
@@ -21,8 +27,20 @@ export const experience = [
   {
     period: "2025",
     title: "Coordinator — HID, HIMATIF UIN SUSKA",
-    desc: "Mengkoordinasikan public relations, information flow, dan documentation",
+    desc: "Mengkoordinasikan public relations, information flow, dan documentation. Berperan dalam SIMA dan SEMNAS.",
     color: "",
+  },
+  {
+    period: "2025 - SEKARANG",
+    title: "Media Kreatif — Seminar Nasional",
+    desc: "Berkontribusi sebagai media kreatif pada acara seminar nasional.",
+    color: "text-[var(--blue)]",
+  },
+  {
+    period: "2026",
+    title: "Pembicara — Seminar Nasional",
+    desc: "Menjadi pembicara pada seminar nasional.",
+    color: "text-[var(--pink)]",
   },
   {
     period: "2021 - 2022",
@@ -59,8 +77,6 @@ export const stats = [
 ];
 
 export const techStack = [
-  { icon: "simple-icons:html5", label: "HTML" },
-  { icon: "simple-icons:css", label: "CSS" },
   { icon: "simple-icons:react", label: "React" },
   { icon: "simple-icons:react", label: "React Native" },
   { icon: "simple-icons:expo", label: "Expo" },
@@ -72,6 +88,7 @@ export const techStack = [
   { icon: "simple-icons:nodedotjs", label: "Node.js" },
   { icon: "simple-icons:prisma", label: "Prisma" },
   { icon: "simple-icons:postgresql", label: "PostgreSQL" },
+  { icon: "simple-icons:mysql", label: "MySQL" },
   { icon: "simple-icons:directus", label: "Directus" },
   { icon: "simple-icons:figma", label: "Figma" },
   { icon: "simple-icons:openjdk", label: "Java" },
