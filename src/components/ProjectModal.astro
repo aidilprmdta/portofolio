@@ -37,6 +37,14 @@
           class="cursor-hover hard-sm hard-btn px-5 py-2.5 bg-[var(--card)] mono text-xs font-bold"
           >REPO KODE</a
         >
+        <a
+          id="modalRepoBackend"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="cursor-hover hard-sm hard-btn px-5 py-2.5 bg-[var(--card)] mono text-xs font-bold"
+          >REPO BACKEND</a
+        >
       </div>
     </div>
   </div>
@@ -60,11 +68,20 @@
           el.dataset.live || "#";
         (document.getElementById("modalRepo") as HTMLAnchorElement).href =
           el.dataset.repo || "#";
+        (document.getElementById("modalRepoBackend") as HTMLAnchorElement).href =
+          el.dataset.repoBackend || "#";
         // Sembunyikan tombol bila link belum diisi (placeholder "#")
         const liveBtn = document.getElementById("modalLive") as HTMLAnchorElement;
         const repoBtn = document.getElementById("modalRepo") as HTMLAnchorElement;
+        const repoBackendBtn = document.getElementById(
+          "modalRepoBackend"
+        ) as HTMLAnchorElement;
         liveBtn.classList.toggle("hidden", !el.dataset.live || el.dataset.live === "#");
         repoBtn.classList.toggle("hidden", !el.dataset.repo || el.dataset.repo === "#");
+        repoBackendBtn.classList.toggle(
+          "hidden",
+          !el.dataset.repoBackend || el.dataset.repoBackend === "#"
+        );
         const tagsWrap = document.getElementById("modalTags")!;
         tagsWrap.innerHTML = "";
         (el.dataset.tags || "").split(",").forEach((tag) => {
