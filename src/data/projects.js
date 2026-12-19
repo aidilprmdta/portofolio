@@ -4,10 +4,24 @@ export const projects = [
     shortDesc:
       "Aplikasi Android deteksi dan edukasi anti-penipuan digital.",
     desc: "Masalah: maraknya penipuan digital (link phising, QR palsu, chat penipuan) sulit dideteksi masyarakat. Solusi: aplikasi Android berbasis Jetpack Compose dengan AI vision (Gemini API), OCR & barcode (Google ML Kit), dan CameraX untuk mendeteksi indikasi penipuan. Hasil: platform deteksi dan edukasi anti-penipuan digital yang mudah digunakan, dengan penyimpanan Firebase Firestore.",
-    img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1000",
-    thumb:
-      "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=600",
+    img: "/public/project/scamshield.jpeg",
+    thumb: "/public/project/scamshield.jpeg",
     tags: ["Kotlin", "Jetpack Compose", "Python", "FastAPI", "Gemini API", "ML Kit", "Firebase", "CameraX"],
+    category: "it",
+    live: "#",
+    repo: "https://github.com/aidilprmdta/ScamShieldAI_FE",
+    repoBackend: "https://github.com/aidilprmdta/ScamShieldAI_BE",
+    rotate: "rotate-[0.6deg]",
+    tagColor: "lime",
+  },
+  {
+    title: "ErgoPulse",
+    shortDesc:
+      "Website ",
+    desc: "Masalah: maraknya penipuan digital (link phising, QR palsu, chat penipuan) sulit dideteksi masyarakat. Solusi: aplikasi Android berbasis Jetpack Compose dengan AI vision (Gemini API), OCR & barcode (Google ML Kit), dan CameraX untuk mendeteksi indikasi penipuan. Hasil: platform deteksi dan edukasi anti-penipuan digital yang mudah digunakan, dengan penyimpanan Firebase Firestore.",
+    img: "/public/project/ergo.PNG",
+    thumb: "/public/project/ergo.PNG",
+    tags: ["React, Supabase, Taildwindcss, Python, FastAPI"],
     category: "it",
     live: "#",
     repo: "https://github.com/aidilprmdta/ScamShieldAI_FE",
@@ -20,11 +34,10 @@ export const projects = [
     shortDesc:
       "Website profil program studi dengan struktur konten dinamis dan navigasi responsif.",
     desc: "Website profil Program Studi Teknik Informatika UIN SUSKA Riau: halaman profil, kurikulum, dan informasi akademik dengan navigasi responsif, aksesibilitas dasar, dan struktur konten yang mudah diperbarui oleh pengelola prodi.",
-    img: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1000",
-    thumb:
-      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=600",
+    img: "/public/project/tif.png",
+    thumb: "/public/project/tif.png",
     tags: ["Figma", "Design Tokens", "Branding", "Storybook"],
-    category: "design",
+    category: "design, website",
     live: "https://tif.uin-suska.ac.id",
     repo: "#",
     rotate: "-rotate-[0.6deg]",
@@ -35,9 +48,8 @@ export const projects = [
     shortDesc:
       "Sistem informasi POS, cash flow, dan stok berbasis tablet mobile.",
     desc: "Masalah: pencatatan transaksi, kas, dan stok di outlet Teh Tarik Seroo masih manual sehingga rawan selisih dan lambat. Solusi: dibangun sistem informasi Point of Sale (POS) berbasis tablet mobile yang mencatat penjualan, cash flow, dan stok secara real-time. Hasil: transaksi lebih cepat dan akurat, kontrol stok terpantau, serta laporan keuangan lebih rapi.",
-    img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=1000",
-    thumb:
-      "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&q=80&w=600",
+    img: "/public/project/seroo-system.png",
+    thumb: "/public/project/seroo-system.png",
     tags: ["React Native", "Expo", "Hono", "Node.js", "Prisma", "PostgreSQL"],
     category: "it",
     live: "https://walnut-artwork-colon-priced.trycloudflare.com/",
@@ -50,9 +62,8 @@ export const projects = [
     shortDesc:
       "APK pengelolaan data toko makanan dengan Java, OOP, dan insertion sort.",
     desc: "Masalah: tugas akhir membutuhkan aplikasi pengelolaan data toko makanan. Solusi: dibuat APK toko makanan menggunakan Java, konsep OOP, dan algoritma insertion sort untuk mengurutkan data. Hasil: aplikasi yang mampu menambah, mengelola, dan mengurutkan daftar makanan/transaksi.",
-    img: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&q=80&w=1000",
-    thumb:
-      "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&q=80&w=600",
+    img: "/public/project/toko-makanan.png",
+    thumb: "/public/project/toko-makanan.png",
     tags: ["Java", "Java Swing", "OOP"],
     category: "it",
     live: "#",
@@ -65,12 +76,11 @@ export const projects = [
     shortDesc:
       "Aplikasi web pengelolaan surat-menyurat dan tugas akhir mahasiswa.",
     desc: "Masalah: administrasi surat-menyurat dan tugas akhir di kampus masih manual dan tidak terpusat. Solusi: dibangun aplikasi web modern dengan frontend React (Vite + Tailwind) dan backend Python FastAPI dengan database MySQL. Hasil: proses surat dan tugas akhir lebih terstruktur dan mudah dikelola.",
-    img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=1000",
-    thumb:
-      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=600",
+    img: "/public/project/e-office.png",
+    thumb: "/public/project/e-office.png",
     tags: ["React 19", "Vite", "Tailwind CSS", "Framer Motion", "Python", "FastAPI", "MySQL"],
     category: "it",
-    live: "#",
+    live: "https://e-office-frontend-gules.vercel.app/",
     repo: "https://github.com/aidilprmdta/e_office_frontend",
     repoBackend: "https://github.com/aidilprmdta/e_office_backend",
     rotate: "rotate-[0.3deg]",
@@ -81,9 +91,8 @@ export const projects = [
     shortDesc:
       "Game 2D seru tentang alien yang bertahan hidup tanpa bisa melompat.",
     desc: "Masalah: ingin membuat game sederhana yang mudah dimainkan dan menyenangkan. Solusi: dibangun game 2D berbasis web dengan Alpine.js dan Tailwind CSS di mana alien harus bertahan tanpa kemampuan melompat. Hasil: game arcade ringan yang bisa langsung dimainkan di browser.",
-    img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=1000",
-    thumb:
-      "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=600",
+    img: "`/public/project/alient.png`",
+    thumb: "/public/project/alient.png",
     tags: ["Alpine.js", "Tailwind CSS", "Git", "Vercel"],
     category: "it",
     live: "https://aliens-can-t-jump.vercel.app",
@@ -111,9 +120,8 @@ export const projects = [
     shortDesc:
       "Website kelas A Akt 24 Prodi Teknik Informatika UIN SUSKA Riau.",
     desc: "Masalah: kelas perlu wadah digital untuk informasi dan kegiatan kelas. Solusi: dibangun website kelas interaktif menggunakan React, Vite, Tailwind CSS, dan Framer Motion, dengan database & autentikasi Supabase. Hasil: website kelas yang dinamis dan mudah diperbarui.",
-    img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1000",
-    thumb:
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=600",
+    img: "/public/project/ativerse.png",
+    thumb: "/public/project/ativerse.png",
     tags: ["React", "Vite", "Tailwind CSS", "Framer Motion", "Supabase"],
     category: "it",
     live: "https://web-ativerse.vercel.app",
@@ -126,9 +134,8 @@ export const projects = [
     shortDesc:
       "APK permainan Tic Tac Toe menggunakan Java.",
     desc: "Masalah: tugas akhir membuat aplikasi sederhana menggunakan Java. Solusi: dibangun APK Tic Tac Toe dengan Java dan Java Swing/FX. Hasil: permainan dua pemain yang dapat dimainkan di desktop.",
-    img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1000",
-    thumb:
-      "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=600",
+    img: "/public/project/tictactoe.png",
+    thumb: "/public/project/tictactoe.png",
     tags: ["Java", "Java Swing/FX"],
     category: "it",
     live: "#",
@@ -141,13 +148,26 @@ export const projects = [
     shortDesc:
       "Web Alquran digital berbasis API equran.id untuk lomba.",
     desc: "Masalah: butuh aplikasi web untuk lomba. Solusi: dibangun web Alquran digital menggunakan React, Tailwind CSS, dan JavaScript dengan data dari API equran.id. Hasil: aplikasi membaca Alquran online yang cepat dan mudah digunakan.",
-    img: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&q=80&w=1000",
-    thumb:
-      "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&q=80&w=600",
+    img: "/public/project/digital.png",
+    thumb: "/public/project/digital.png",
     tags: ["React", "Tailwind CSS", "JavaScript", "Axios", "equran.id API"],
     category: "it",
     live: "https://digital-qur-an.vercel.app",
     repo: "https://github.com/aidilprmdta/Digital-Qur-an",
+    rotate: "-rotate-[0.3deg]",
+    tagColor: "blue",
+  },
+  {
+    title: "Desain & Video",
+    shortDesc:
+      "Desain & Video",
+    desc: "Masalah: butuh aplikasi web untuk lomba. Solusi: dibangun web Alquran digital menggunakan React, Tailwind CSS, dan JavaScript dengan data dari API equran.id. Hasil: aplikasi membaca Alquran online yang cepat dan mudah digunakan.",
+    img: "",
+    thumb: "",
+    tags: ["-"],
+    category: "desain",
+    live: "https://drive.google.com/drive/folders/1ejmNMuiM1XYRNdyUjkPVHSWfMAIMvwTR?usp=sharing",
+    repo: "-",
     rotate: "-rotate-[0.3deg]",
     tagColor: "blue",
   },
