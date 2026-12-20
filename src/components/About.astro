@@ -17,9 +17,10 @@ import { Icon } from "astro-icon/components";
         <div class="flex items-center gap-4">
           <img
             src="/aidil.jpg"
-            alt="Foto Aidil"
+            alt="Foto Aidil Pramadita Putra"
+            width="64"
+            height="64"
             class="w-16 h-16 object-cover border-[3px] border-[var(--ink)] shadow-[3px_3px_0_0_var(--ink)]"
-            onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150';"
           />
           <div>
             <h3 class="display text-lg">Aidil Pramadita Putra</h3>
@@ -121,6 +122,7 @@ import { Icon } from "astro-icon/components";
             <input
               type="range"
               id="music-progress-bar"
+              aria-label="Progress lagu"
               min="0"
               max="100"
               value="0"

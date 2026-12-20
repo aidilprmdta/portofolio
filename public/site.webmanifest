@@ -1,0 +1,17 @@
+{
+  "name": "Aidil Pramadita Putra — Portfolio",
+  "short_name": "aidilprmdta",
+  "description": "Portfolio Aidil Pramadita Putra, Creative Developer dan mahasiswa Teknik Informatika UIN SUSKA Riau.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F5F3EA",
+  "theme_color": "#2B2FF0",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

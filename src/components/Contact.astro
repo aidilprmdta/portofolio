@@ -190,6 +190,16 @@ import { initialComments } from "../data/comments.js";
       const text = textEl.value.trim();
       if (!name || !role || !text) return;
 
+      const COOLDOWN_MS = 15000;
+      try {
+        const lastSubmit = Number(localStorage.getItem("lastCommentAt") || "0");
+        const remaining = Math.ceil((COOLDOWN_MS - (Date.now() - lastSubmit)) / 1000);
+        if (remaining > 0) {
+          window.showToast?.(`Tunggu ${remaining} detik sebelum mengirim lagi`, "⏳");
+          return;
+        }
+      } catch (err) {}
+
       submitBtn.disabled = true;
       const originalBtnText = submitBtn.innerHTML;
       submitBtn.innerHTML = `<span>MENGIRIM...</span>`;
@@ -201,6 +211,7 @@ import { initialComments } from "../data/comments.js";
           if (error) {
             window.showToast?.("Gagal menyimpan ke Supabase: " + (error.message || "Error"), "⚠️");
           } else if (data) {
+            try { localStorage.setItem("lastCommentAt", String(Date.now())); } catch (err) {}
             const card = renderCommentCard(data, true);
             commentsContainer.insertBefore(card, commentsContainer.firstChild);
             setTimeout(() => card.classList.remove("translate-y-2", "opacity-0"), 50);
@@ -209,6 +220,7 @@ import { initialComments } from "../data/comments.js";
           }
         } else {
           // Fallback lokal jika belum dikonfigurasikan
+          try { localStorage.setItem("lastCommentAt", String(Date.now())); } catch (err) {}
           const newComment = { name, role, text };
           const card = renderCommentCard(newComment, true);
           commentsContainer.insertBefore(card, commentsContainer.firstChild);

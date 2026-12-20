@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portofolio-phi-swart-48.vercel.app/sitemap-index.xml
+Sitemap: https://www.aidilprmdta.my.id/sitemap-index.xml

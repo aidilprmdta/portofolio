@@ -6,9 +6,10 @@ const {
   description = "Portfolio Aidil Pramadita Putra, Creative Developer dan mahasiswa Teknik Informatika UIN SUSKA Riau di Pekanbaru. Jasa web development, UI/UX design, video editing, dan branding.",
 } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL("https://portofolio-phi-swart-48.vercel.app");
+const siteUrl = Astro.site ?? new URL("https://www.aidilprmdta.my.id");
 const canonical = new URL(Astro.url.pathname, siteUrl).href;
 const ogImage = new URL("/aidil.jpg", siteUrl).href;
+const logoUrl = new URL("/logo.png", siteUrl).href;
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -37,7 +38,7 @@ const personSchema = {
     "Backend Development",
     "Mobile Development",
     "Generative AI",
-    "Software Engenering",
+    "Software Engineering",
     "UI/UX Design",
     "JavaScript",
     "React",
@@ -61,6 +62,14 @@ const websiteSchema = {
   name: "Aidil Pramadita Putra — Portfolio",
   url: siteUrl.href,
   inLanguage: "id",
+  publisher: {
+    "@type": "Person",
+    name: "Aidil Pramadita Putra",
+    logo: {
+      "@type": "ImageObject",
+      url: logoUrl,
+    },
+  },
   author: { "@type": "Person", name: "Aidil Pramadita Putra" },
 };
 ---
@@ -72,8 +81,11 @@ const websiteSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="author" content="Aidil Pramadita Putra" />
-    <meta name="theme-color" content="#F5F3EA" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#F5F3EA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="Aidil Pramadita Putra" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -85,12 +97,13 @@ const websiteSchema = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content="Foto Aidil Pramadita Putra" />
     <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%232B2FF0%22/><text x=%2250%22 y=%2268%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22%23F5F3EA%22 font-family=%22sans-serif%22 font-weight=%22bold%22>A</text></svg>"
-    />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="shortcut icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <title>{title}</title>
 
     <script is:inline>

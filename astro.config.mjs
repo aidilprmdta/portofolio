@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://portofolio-phi-swart-48.vercel.app',
+  site: 'https://www.aidilprmdta.my.id',
   integrations: [icon(), sitemap()],
   vite: {
     plugins: [tailwindcss()],

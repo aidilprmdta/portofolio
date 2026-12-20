@@ -29,8 +29,11 @@ CREATE POLICY "Allow public insert access"
     FOR INSERT
     TO public
     WITH CHECK (
-        char_length(name) <= 80
+        char_length(trim(name)) > 0
+        AND char_length(name) <= 80
+        AND char_length(trim(role)) > 0
         AND char_length(role) <= 80
+        AND char_length(trim(text)) > 0
         AND char_length(text) <= 500
     );
 
