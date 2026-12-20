@@ -90,7 +90,7 @@ export const skills = [
 export const stats = [
   { value: "1+", label: "TAHUN PENGALAMAN", color: "text-[var(--lime)]" },
   { value: "20+", label: "PROJECT SELESAI", color: "text-[var(--coral)]" },
-  { value: "5", label: "JUARA LOMBA", color: "text-[var(--blue)]" },
+  { value: "6", label: "JUARA LOMBA", color: "text-[var(--blue)]" },
   { value: "4", label: "SERTIFIKASI", color: "text-[var(--pink)]" },
 ];
 
