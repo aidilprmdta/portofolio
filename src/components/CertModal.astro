@@ -1,0 +1,166 @@
+<div
+  id="certOverlay"
+  class="overlay modal-panel hidden-ov"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="certTitle"
+>
+  <div
+    class="hard bg-[var(--paper)] w-full max-w-2xl max-h-[88vh] overflow-y-auto relative"
+  >
+    <button
+      id="certClose"
+      class="cursor-hover hard-sm absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-[var(--card)] font-bold text-sm z-10"
+      aria-label="Tutup preview sertifikat">✕</button
+    >
+    <div
+      id="certImgWrap"
+      class="h-64 sm:h-80 border-b-[3px] border-[var(--ink)] bg-[var(--ink)]/5 flex items-center justify-center p-4 overflow-hidden"
+    >
+      <img
+        id="certImg"
+        src=""
+        alt=""
+        class="hidden max-h-full w-auto max-w-full object-contain border-2 border-[var(--ink)] shadow-[4px_4px_0_var(--ink)] bg-white"
+        loading="lazy"
+      />
+      <iframe
+        id="certPdf"
+        src=""
+        title="Preview sertifikat PDF"
+        class="hidden w-full h-full border-2 border-[var(--ink)] shadow-[4px_4px_0_var(--ink)] bg-white"
+      ></iframe>
+      <div id="certPlaceholder" class="text-center px-6">
+        <div class="text-3xl mb-2">🏆</div>
+        <p class="mono text-xs font-bold text-[var(--ink)]/70">
+          PREVIEW GAMBAR / PDF SERTIFIKAT BELUM TERSEDIA
+        </p>
+        <p class="text-[11px] text-[var(--ink)]/50 mt-1">
+          Tambahkan file gambar atau PDF di <span class="mono">public/certifications/</span> dan isi field <span class="mono">img</span> pada data sertifikat.
+        </p>
+      </div>
+    </div>
+    <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h3 id="certTitle" class="display text-lg sm:text-xl"></h3>
+        <p id="certIssuer" class="mono text-xs text-[var(--ink)]/65 mt-1"></p>
+      </div>
+      <div class="flex flex-wrap gap-2 shrink-0">
+        <a
+          id="certPdfOpen"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden cursor-hover hard-sm hard-btn px-4 py-2.5 bg-[var(--lime)] mono text-xs font-bold text-center"
+          >BUKA PDF ↗</a
+        >
+        <a
+          id="certLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden cursor-hover hard-sm hard-btn px-5 py-2.5 bg-[var(--blue)] text-white mono text-xs font-bold text-center"
+          >LIHAT KREDENSIAL →</a
+        >
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initCertModal() {
+    const certOverlay = document.getElementById("certOverlay")!;
+    const certClose = document.getElementById("certClose")!;
+    const certImgWrap = document.getElementById("certImgWrap")!;
+    const certImg = document.getElementById("certImg") as HTMLImageElement;
+    const certPdf = document.getElementById("certPdf") as HTMLIFrameElement;
+    const certPlaceholder = document.getElementById("certPlaceholder")!;
+    const certTitle = document.getElementById("certTitle")!;
+    const certIssuer = document.getElementById("certIssuer")!;
+    const certPdfOpen = document.getElementById("certPdfOpen") as HTMLAnchorElement;
+    const certLink = document.getElementById("certLink") as HTMLAnchorElement;
+
+    function closeCert() {
+      certOverlay.classList.add("hidden-ov");
+      certPdf.src = "";
+    }
+
+    function openCert(el: HTMLElement) {
+      const title = el.dataset.title || "";
+      const issuer = el.dataset.issuer || "";
+      const file = (el.dataset.img || "").trim();
+      const url = (el.dataset.url || "").trim();
+      const isPdf = /\.pdf(\?.*)?$/i.test(file);
+
+      certTitle.textContent = title;
+      certIssuer.textContent = issuer;
+
+      if (file && isPdf) {
+        certImgWrap.className =
+          "h-80 sm:h-[26rem] border-b-[3px] border-[var(--ink)] bg-[var(--ink)]/5 flex items-center justify-center p-4 overflow-hidden";
+        certPdf.src = file;
+        certPdf.classList.remove("hidden");
+        certImg.src = "";
+        certImg.classList.add("hidden");
+        certPlaceholder.classList.add("hidden");
+        certPdfOpen.href = file;
+        certPdfOpen.classList.remove("hidden");
+      } else if (file) {
+        certImgWrap.className =
+          "h-64 sm:h-80 border-b-[3px] border-[var(--ink)] bg-[var(--ink)]/5 flex items-center justify-center p-4 overflow-hidden";
+        certImg.src = file;
+        certImg.alt = `Sertifikat ${title}`;
+        certImg.classList.remove("hidden");
+        certPdf.src = "";
+        certPdf.classList.add("hidden");
+        certPlaceholder.classList.add("hidden");
+        certPdfOpen.href = "#";
+        certPdfOpen.classList.add("hidden");
+      } else {
+        certImgWrap.className =
+          "h-64 sm:h-80 border-b-[3px] border-[var(--ink)] bg-[var(--ink)]/5 flex items-center justify-center p-4 overflow-hidden";
+        certImg.src = "";
+        certImg.alt = "";
+        certImg.classList.add("hidden");
+        certPdf.src = "";
+        certPdf.classList.add("hidden");
+        certPlaceholder.classList.remove("hidden");
+        certPdfOpen.href = "#";
+        certPdfOpen.classList.add("hidden");
+      }
+
+      if (url && url !== "#") {
+        certLink.href = url;
+        certLink.classList.remove("hidden");
+      } else {
+        certLink.href = "#";
+        certLink.classList.add("hidden");
+      }
+
+      certOverlay.classList.remove("hidden-ov");
+    }
+
+    document.querySelectorAll(".cert-card").forEach((card) => {
+      card.addEventListener("click", () => openCert(card as HTMLElement));
+      card.addEventListener("keydown", (e) => {
+        const key = (e as KeyboardEvent).key;
+        if (key === "Enter" || key === " ") {
+          e.preventDefault();
+          openCert(card as HTMLElement);
+        }
+      });
+    });
+
+    certClose.addEventListener("click", closeCert);
+    certOverlay.addEventListener("click", (e) => {
+      if (e.target === certOverlay) closeCert();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !certOverlay.classList.contains("hidden-ov")) {
+        closeCert();
+      }
+    });
+  }
+
+  initCertModal();
+</script>

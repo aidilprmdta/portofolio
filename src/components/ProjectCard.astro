@@ -17,15 +17,26 @@ const { project } = Astro.props;
   data-live={project.live}
   data-repo={project.repo}
   data-repo-backend={project.repoBackend}
+  data-mobile={project.isMobile ? "true" : "false"}
 >
   <div class="tape"></div>
-  <div class="h-52 overflow-hidden border-b-[3px] border-[var(--ink)]">
+  <div
+    class:list={[
+      "h-52 overflow-hidden border-b-[3px] border-[var(--ink)]",
+      project.isMobile && "bg-[var(--ink)]/5 flex items-center justify-center p-3",
+    ]}
+  >
     <img
       src={project.thumb}
       alt={`Tangkapan layar ${project.title}`}
       loading="lazy"
       decoding="async"
-      class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+      class:list={[
+        "transition duration-500 group-hover:scale-105",
+        project.isMobile
+          ? "h-full w-auto max-w-full object-contain rounded-xl border-2 border-[var(--ink)] shadow-[3px_3px_0_var(--ink)] bg-white"
+          : "w-full h-full object-cover",
+      ]}
     />
   </div>
   <div class="p-6">

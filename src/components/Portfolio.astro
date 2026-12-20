@@ -61,21 +61,25 @@ const filters = [
   let currentFilter = "all";
   let visibleCount = PAGE_SIZE;
 
+  function matchesFilter(card: Element, filter: string) {
+    if (filter === "all") return true;
+    const cats = (card.getAttribute("data-cat") || "").split(",").map((c) => c.trim());
+    return cats.includes(filter);
+  }
+
   function updateVisible() {
     let shown = 0;
     projectCards.forEach((card) => {
-      const cat = card.getAttribute("data-cat");
       const wrapper = card.parentElement;
-      const matches = currentFilter === "all" || cat === currentFilter;
+      const matches = matchesFilter(card, currentFilter);
       const visible = matches && shown < visibleCount;
       wrapper?.classList.toggle("hidden", !visible);
       if (visible) shown++;
     });
-    const totalMatching = Array.from(projectCards).filter((card) => {
-      const cat = card.getAttribute("data-cat");
-      return currentFilter === "all" || cat === currentFilter;
-    }).length;
-    loadMoreBtn.classList.toggle("hidden", shown >= totalMatching);
+    const totalMatching = Array.from(projectCards).filter((card) =>
+      matchesFilter(card, currentFilter)
+    ).length;
+    loadMoreBtn?.classList.toggle("hidden", shown >= totalMatching);
     grid?.classList.toggle("opacity-60", shown < totalMatching);
   }
 

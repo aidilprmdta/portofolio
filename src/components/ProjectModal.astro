@@ -13,7 +13,7 @@
       class="cursor-hover hard-sm absolute top-4 right-4 w-8 h-8 flex items-center justify-center bg-[var(--card)] font-bold text-sm z-10"
       aria-label="Tutup detail proyek">✕</button
     >
-    <div class="h-56 sm:h-72 border-b-[3px] border-[var(--ink)] overflow-hidden">
+    <div id="modalImgWrap" class="h-56 sm:h-72 border-b-[3px] border-[var(--ink)] overflow-hidden">
       <img id="modalImg" src="" alt="" class="w-full h-full object-cover" loading="lazy" />
     </div>
     <div class="p-6 sm:p-8">
@@ -58,10 +58,19 @@
     document.querySelectorAll(".project-card").forEach((card) => {
       card.addEventListener("click", () => {
         const el = card as HTMLElement;
-        (document.getElementById("modalImg") as HTMLImageElement).src =
-          el.dataset.img || "";
-        (document.getElementById("modalImg") as HTMLImageElement).alt =
-          `Tangkapan layar proyek ${el.dataset.title}`;
+        const modalImgWrap = document.getElementById("modalImgWrap")!;
+        const modalImg = document.getElementById("modalImg") as HTMLImageElement;
+        const isMobile = el.dataset.mobile === "true";
+
+        modalImgWrap.className = isMobile
+          ? "h-72 sm:h-80 border-b-[3px] border-[var(--ink)] overflow-hidden bg-[var(--ink)]/5 flex items-center justify-center p-4"
+          : "h-56 sm:h-72 border-b-[3px] border-[var(--ink)] overflow-hidden";
+        modalImg.className = isMobile
+          ? "h-full w-auto max-w-full object-contain rounded-xl border-2 border-[var(--ink)] shadow-[4px_4px_0_var(--ink)] bg-white"
+          : "w-full h-full object-cover";
+
+        modalImg.src = el.dataset.img || "";
+        modalImg.alt = `Tangkapan layar proyek ${el.dataset.title}`;
         document.getElementById("modalTitle")!.textContent = el.dataset.title || "";
         document.getElementById("modalDesc")!.textContent = el.dataset.desc || "";
         (document.getElementById("modalLive") as HTMLAnchorElement).href =

@@ -60,13 +60,21 @@ import { certifications } from "../data/projects.js";
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {
         certifications.map((cert) => (
-          <div class="hard-sm bg-[var(--card)] p-4 flex justify-between items-center">
+          <div
+            class="cert-card cursor-hover hard-sm bg-[var(--card)] p-4 flex justify-between items-center gap-3 hover:bg-[var(--paper)] transition"
+            role="button"
+            tabindex="0"
+            data-title={cert.name}
+            data-issuer={cert.issuer}
+            data-img={cert.img || ""}
+            data-url={cert.url || ""}
+          >
             <div>
               <h4 class="text-xs font-bold">{cert.name}</h4>
               <p class="mono text-[10px] text-[var(--ink)]/60 mt-0.5">{cert.issuer}</p>
             </div>
-            <span class="mono text-[10px] px-2.5 py-1 bg-[var(--lime)] border-2 border-[var(--ink)] font-bold">
-              VERIFIED
+            <span class="mono text-[10px] px-2.5 py-1 bg-[var(--lime)] border-2 border-[var(--ink)] font-bold shrink-0">
+              {cert.img || cert.url ? "PREVIEW →" : "DETAIL →"}
             </span>
           </div>
         ))
